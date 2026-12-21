@@ -6,6 +6,7 @@
     "hoshi-deploy",
     "hoshi-identity",
     "hoshi-mail",
+    "hoshi-platform-hoshiki",
     "hoshi-platform-sdk",
     "hoshi-svc"
   ],
