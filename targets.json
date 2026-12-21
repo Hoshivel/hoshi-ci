@@ -11,11 +11,13 @@
   ],
   "windows": [
     "ShatteredRealms",
+    "aipipe",
     "hoshi-admin",
     "hoshi-data",
     "hoshi-deploy",
     "hoshi-identity",
     "hoshi-mail",
+    "hoshi-platform-hoshiki",
     "hoshi-platform-sdk",
     "hoshi-svc"
   ],
