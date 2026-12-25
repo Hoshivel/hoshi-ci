@@ -40,7 +40,7 @@ jobs:
 
       # 與 windows.yml 同一個版本。
       - name: 安裝 PyYAML
-        run: python -m pip install --disable-pip-version-check --quiet pyyaml==6.0.3
+        run: "python -m pip install --disable-pip-version-check --quiet --require-hashes --only-binary=:all: -r tools/requirements-pyyaml.txt"
 
       - run: python tools/dispatch.py selftest
       - run: python tools/run-job.py selftest
