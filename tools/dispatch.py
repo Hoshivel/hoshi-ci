@@ -847,14 +847,14 @@ def main(argv: list[str] | None = None) -> int:
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(encoding="utf-8")
 
-    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0], allow_abbrev=False)
     sub = parser.add_subparsers(dest="mode")
     for mode in ("check", "admit"):
-        command = sub.add_parser(mode)
+        command = sub.add_parser(mode, allow_abbrev=False)
         command.add_argument("--profile", choices=PROFILES, default="windows")
         for argument in ("repo", "sha", "base", "merge", "pr"):
             command.add_argument(f"--{argument}", required=True)
-    sub.add_parser("selftest")
+    sub.add_parser("selftest", allow_abbrev=False)
     args = parser.parse_args(argv)
 
     if args.mode == "selftest":
