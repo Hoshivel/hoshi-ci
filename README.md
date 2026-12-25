@@ -70,8 +70,15 @@ insteadOf，不寫進設定檔；被驗證的程式碼在那之後才執行，�
 若 PR 讀取回傳 HTTP 403，須檢查此 token 的 **Pull requests: read** 與來源倉庫存取範圍；
 只有 Contents: read 能 clone，不足以通過 Ready PR 準入。
 
-拿得到它的 workflow 只由排程與手動觸發。這些承諾由 `tools/check-workflows.py` 檢查，
-`CI` 每次都跑。
+拿得到它的 workflow 只由排程與手動觸發，且不得出現在未登記的 workflow、workflow／job
+層級的 `env`，或 `container`／`services` 定義中。這些承諾連同 `dispatch.yml`、
+`windows.yml`、`cdp-windows.yml` 與 `guides-windows.yml` 的步驟順序、準入輸出核對、
+`defaults`／`shell`／`env` 白名單、精確命令與可持 token 步驟範圍，皆由
+`tools/check-workflows.py` 檢查，`CI` 每次都跑。
+
+`go mod download` 會依被驗證 commit 的 `go.mod` 解析相依；所有可接觸
+`HOSHIVEL_CI_TOKEN` 的 workflow 皆限於上述四支與指定步驟，不含被驗證程式碼的
+執行步驟。
 
 CDP 工作只在來源核對與取得 commit 時使用唯讀 token，執行來源時不持有它。
 `setup-node` 明確關閉套件快取，來源輸出與步驟名稱沿用同一個抑制器，不上傳 artifact。
