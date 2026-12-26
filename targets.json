@@ -1,6 +1,7 @@
 {
   "enabled_windows": [
     "ShatteredRealms",
+    "aipipe",
     "hoshi-admin",
     "hoshi-data",
     "hoshi-deploy",
