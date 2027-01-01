@@ -36,8 +36,16 @@ jobs:
           tar -xzf gitleaks.tar.gz gitleaks
           chmod +x gitleaks
 
+      # `--remerge-diff`：git 預設不印合併提交的差異，解衝突時寫進去的憑證會掃不到。
+      # gitleaks 讀歷史失敗時仍回 0，所以另外看它有沒有報錯。
       - name: 掃描
-        run: ./gitleaks git --redact --report-format sarif --report-path gitleaks.sarif --exit-code 1 --log-opts=HEAD .
+        run: |
+          set -euo pipefail
+          ./gitleaks git --no-color --redact --report-format sarif --report-path gitleaks.sarif --exit-code 1 --log-opts="--remerge-diff HEAD" . 2>&1 | tee gitleaks.log
+          if grep -qE ' ERR |(^| )0 commits scanned' gitleaks.log; then
+            echo "::error::gitleaks 沒有讀完要掃的提交，這次結果不算通過。"
+            exit 1
+          fi
 
       - name: 保留報告
         if: always()
